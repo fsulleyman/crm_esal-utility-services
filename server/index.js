@@ -33,6 +33,8 @@ dotenv.config({ path: '.env.local', override: true })
 const app = express()
 const port = Number(process.env.PORT || 3001)
 const uploadDir = path.join(process.cwd(), 'server', 'uploads')
+const distDir = path.join(process.cwd(), 'dist')
+const indexHtmlPath = path.join(distDir, 'index.html')
 
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true })
@@ -821,6 +823,13 @@ app.post('/api/tickets/reference/:reference/feedback', async (request, response,
   }
 })
 
+if (fs.existsSync(indexHtmlPath)) {
+  app.use(express.static(distDir))
+  app.get(/^(?!\/api|\/uploads).*/, (_request, response) => {
+    response.sendFile(indexHtmlPath)
+  })
+}
+
 app.use((error, _request, response, _next) => {
   response.status(500).json({
     error: error.message || 'Unexpected server error',
@@ -828,5 +837,5 @@ app.use((error, _request, response, _next) => {
 })
 
 app.listen(port, () => {
-  console.log(`ESAL Odoo proxy listening on http://127.0.0.1:${port}`)
+  console.log(`ESAL Utility CRM listening on port ${port}`)
 })

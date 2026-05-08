@@ -1,5 +1,15 @@
+const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? ''
+
+function buildUrl(path) {
+  if (!apiBaseUrl) {
+    return path
+  }
+
+  return `${apiBaseUrl.replace(/\/$/, '')}${path}`
+}
+
 async function request(path, options = {}) {
-  const response = await fetch(path, {
+  const response = await fetch(buildUrl(path), {
     headers: {
       'Content-Type': 'application/json',
       ...(options.headers ?? {}),
@@ -114,7 +124,7 @@ export async function uploadEvidence(ticketReference, kind, file, label = '') {
   formData.append('label', label)
   formData.append('file', file)
 
-  const response = await fetch('/api/uploads/evidence', {
+  const response = await fetch(buildUrl('/api/uploads/evidence'), {
     method: 'POST',
     body: formData,
   })

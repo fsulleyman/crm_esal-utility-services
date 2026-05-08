@@ -1,16 +1,51 @@
-# React + Vite
+# ESAL Utility Services CRM
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Customer-facing and operations-facing utility CRM portal for ESAL Utility Services. The app uses React, Tailwind CSS, and a Node/Express proxy that connects to Odoo for contacts, helpdesk tickets, technicians, inventory, SLA metrics, outage grouping, evidence upload, and technician workflow updates.
 
-Currently, two official plugins are available:
+## Local Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Frontend: `http://127.0.0.1:4173`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Backend proxy: `http://127.0.0.1:3001`
 
-## Expanding the ESLint configuration
+Create `.env.local` from `.env.example` and fill in the Odoo values:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+ODOO_URL=https://your-odoo-instance.odoo.com
+ODOO_DB=your-database-name
+ODOO_USERNAME=your-odoo-login@example.com
+ODOO_API_KEY=your-api-key
+PORT=3001
+```
+
+## Production Deployment
+
+This repository is prepared for a single Render web service that serves both:
+
+- React frontend from `dist`
+- Express/Odoo backend API from `/api`
+
+Render settings:
+
+- Build command: `npm install && npm run build`
+- Start command: `npm start`
+- Environment: Node
+
+Required environment variables:
+
+- `ODOO_URL`
+- `ODOO_DB`
+- `ODOO_USERNAME`
+- `ODOO_API_KEY`
+- `NODE_ENV=production`
+
+The included `render.yaml` can be used as a Render Blueprint.
+
+## Important Security Note
+
+Never commit `.env.local` or real API keys. Odoo credentials must be stored only as deployment environment variables.
